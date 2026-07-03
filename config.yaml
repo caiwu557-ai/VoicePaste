@@ -1,0 +1,39 @@
+app:
+  hotkey: "ctrl+l"
+  mode: "toggle"
+  beep: true
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  max_record_seconds: 180
+  temp_wav: "temp/last_recording.wav"
+
+asr:
+  model: "small"
+  device: "cpu"
+  compute_type: "int8"
+  language: "zh"
+  beam_size: 1
+  vad_filter: true
+  initial_prompt: "以下内容使用简体中文。内容可能涉及 Codex、Claude Code、PowerShell、Python、project、项目、汇报和汇总方案。"
+  hotwords: "Codex Claude Code PowerShell Python project 项目 汇报 汇总方案"
+
+llm:
+  provider: "deepseek"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-v4-pro"
+  temperature: 0
+  max_tokens: 1200
+  timeout_seconds: 15
+  fallback_to_asr_on_error: true
+
+paste:
+  auto_paste: true
+  paste_delay_ms: 150
+
+performance:
+  preload_asr_model: true
+  warmup_on_start: true
+  log_timings: true
+  log_transcript: false
